@@ -1,0 +1,153 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  /* Brand Colors */
+  --color-primary: #F26A3D;
+  --color-background: #092837;
+  --color-dark: #202832;
+  --color-beige: #EDE7DF;
+  --color-sage: #718875;
+  --color-white: #FFFFFF;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Layout */
+  --container-width: 1200px;
+  --border-radius: 12px;
+}
+
+@theme {
+  --color-brand: var(--color-primary);
+  --color-page: var(--color-background);
+  --color-dark: var(--color-dark);
+  --color-beige: var(--color-beige);
+  --color-sage: var(--color-sage);
+
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* overflow-x: hidden; */
+  }
+
+  button, input, textarea {
+    font-family: inherit;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+.OnbuttonHover {
+  transition: all 1s ease-out;
+
+}
+.OnbuttonHover:hover{
+  background: #ffff;
+}
+.custom-btn {
+  position: relative;
+  overflow: hidden;
+  background: #F26A3D;
+  color: white;
+  padding: 14px 30px;
+  border: 1px solid #F26A3D;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.custom-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+  z-index: -1;
+
+}
+
+.custom-btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.custom-btn:hover {
+  color: #F26A3D;
+}
+
+.servicemove{
+  animation: rightscroll  8s  linear  infinite  ;
+}
+
+@keyframes rightscroll {
+  from{
+    transform: translateX(0px);
+  }
+  to{
+    transform: translateX(-50%);
+  }
+  
+  
+}
+.servicemove:hover {
+  animation-play-state: paused;
+ 
+}
+.routine{
+  animation: rotate 5s linear infinite;
+}
+@keyframes rotate {
+  from{
+    transform: rotate(0deg);
+  }
+  to{
+    transform: rotate(360deg);
+  }
+  
+}
+.routine2{
+  animation: rotate2 7s ease-in-out infinite;
+
+}
+@keyframes rotate2 {
+  from{
+    transform: rotate(0deg);
+  }
+  to{
+    transform: rotate(360deg)
+  }
+  
+}
+.upDown{
+  animation:  updown 1s linear infinite;
+}
+@keyframes updown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px); /* Negative moves up, positive moves down */
+  }
+}
+.split-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.split-char {
+    display: inline-block;
+}
